@@ -727,22 +727,24 @@ p {
 	gap: 0.5rem 1.5rem;
 }
 
-/* Developer time credit */
+/* Generous supporters */
 .backer {
-	padding-block: 3rem;
+	padding-block: 3.5rem;
 	border-top: 1px solid var(--line);
+	text-align: center;
 }
-.backer__inner {
+.backer h2 {
+	margin-bottom: 1.75rem;
+}
+.backer__list {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: center;
-	gap: 1rem 2rem;
-}
-.backer p {
+	gap: 2rem 3rem;
 	margin: 0;
-	color: var(--muted);
-	font-weight: 600;
+	padding: 0;
+	list-style: none;
 }
 .backer__logo {
 	display: block;

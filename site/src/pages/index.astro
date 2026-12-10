@@ -352,12 +352,16 @@ const included = [
 				</div>
 			</section>
 
-			<section class="backer">
-				<div class="wrap backer__inner">
-					<p>Developer time contributed by</p>
-					<a class="backer__logo" href="https://affinitybridge.com/" aria-label="Affinity Bridge">
-						<Fragment set:html={ affinityBridge } />
-					</a>
+			<section class="backer" aria-labelledby="supporters">
+				<div class="wrap">
+					<h2 id="supporters">Generous supporters</h2>
+					<ul class="backer__list">
+						<li>
+							<a class="backer__logo" href="https://affinitybridge.com/" aria-label="Affinity Bridge">
+								<Fragment set:html={ affinityBridge } />
+							</a>
+						</li>
+					</ul>
 				</div>
 			</section>
 
