@@ -3,6 +3,6 @@ dist/
 .astro/
 # Copied from the plugin repo by scripts/copy-assets.mjs.
 src/assets/screenshots/
-src/assets/mark.svg
-public/favicon.svg
+src/assets/icon.png
+public/favicon.png
 public/social.png

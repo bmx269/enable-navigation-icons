@@ -1,6 +1,6 @@
 /**
  * Copies images the site shares with the plugin repo into the site, so there
- * is one source of truth: the WordPress.org screenshots, banner and mark. The
+ * is one source of truth: the WordPress.org screenshots, banner and icon. The
  * copies are git-ignored.
  */
 import { cpSync, mkdirSync, readdirSync } from 'node:fs';
@@ -21,8 +21,14 @@ for ( const file of readdirSync( shots ) ) {
 		copy( join( shots, file ), join( site, 'src/assets/screenshots', file ) );
 	}
 }
-copy( join( repo, '.wordpress-org-src/mark.svg' ), join( site, 'src/assets/mark.svg' ) );
-copy( join( repo, '.wordpress-org-src/mark.svg' ), join( site, 'public/favicon.svg' ) );
+copy(
+	join( repo, '.wordpress-org/icon-256x256.png' ),
+	join( site, 'src/assets/icon.png' )
+);
+copy(
+	join( repo, '.wordpress-org/icon-128x128.png' ),
+	join( site, 'public/favicon.png' )
+);
 copy(
 	join( repo, '.wordpress-org/banner-1544x500.png' ),
 	join( site, 'public/social.png' )
