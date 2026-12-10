@@ -100,7 +100,12 @@ const included = [
 					<span>Enable Navigation Icons</span>
 				</a>
 				<nav aria-label="Main">
-					{ siteNav.map( ( { label, href } ) => <a href={ href }>{ label }</a> ) }
+					{ siteNav.map( ( { label, href, icon } ) => (
+						<a href={ href }>
+							<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={ icon } />
+							{ label }
+						</a>
+					) ) }
 				</nav>
 			</div>
 		</header>
