@@ -1,0 +1,10 @@
+# Replaces wp-scripts' default ignore file rather than adding to it, so its
+# entries (build, vendor) are repeated here. node_modules is always ignored.
+build
+vendor
+
+# The website is its own Astro project, checked by .github/workflows/site.yml.
+site/
+
+# Gitignored working files.
+scratch/
