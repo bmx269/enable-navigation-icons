@@ -1,19 +1,84 @@
 ---
-title: Enable Navigation Icons documentation
-description: Add icons to Navigation block items, style them per item or for the whole menu, use the WordPress Icon API, and target the markup from your theme.
+title: Enable Navigation Icons
+description: Add icons to the links and submenus in the WordPress Navigation block, from the built-in library, the WordPress Icon API or your own SVG.
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Enable Navigation Icons adds an icon option to the links and submenus in the core Navigation block. It needs WordPress 6.9 or later and PHP 7.4 or later. WordPress 7.1 and later add the WordPress Icon API, which brings more icons into the library and shares the plugin's icons with the rest of the site.
+Enable Navigation Icons adds an icon option to the items in the core Navigation block. Select a link or submenu, click **Add icon** in the block toolbar, and pick an icon. Then set its size, spacing, position and colours for that item, or once on the Navigation block for the whole menu.
 
-To look around before installing, open it in [WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bmx269/enable-navigation-icons/main/blueprint.json). It runs WordPress in your browser with the plugin active, and you are logged in as an administrator.
+Icons are added when the page is rendered, not saved into your content, so your menus stay clean and portable. Deactivate the plugin and the menus go back to plain text links.
+
+**[Try it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bmx269/enable-navigation-icons/main/blueprint.json)** to test the plugin in your browser, with nothing to install.
+
+![How it works: add an icon from the block toolbar, pick one, then style it per item or for the whole menu](~/assets/screenshots/screenshot-1.png)
+
+## Key features
+
+### Icons from anywhere
+
+- 297 built-in icons, from WordPress's own icon set plus social and brand logos, searchable by name and category
+- On WordPress 7.1 and later, icons registered with the WordPress Icon API, including core's icons and any collection added by your theme or another plugin
+- Paste your own SVG code, with a live preview
+- Pick an SVG from the Media Library, on sites that allow SVG uploads
+- Icon sets added for the [Icon Block](https://wordpress.org/plugins/icon-block/) plugin appear in the library too
+
+### Layout
+
+- Icon before or after the label
+- Icon-only items: hide the label visually while screen readers still announce it, for social links and other compact menus
+- Space-between layout for full-width menus
+- Top, center or bottom alignment for labels that wrap onto several lines, plus a fine vertical offset
+- Icon size and gap in px, em or rem
+
+### Style
+
+- Icon colour from the theme palette or any custom colour
+- A separate icon colour on hover and keyboard focus
+- Rotation in 15 degree steps, and horizontal or vertical flipping
+- "No icon fill" for stroke-based icon sets such as Lucide
+
+### Menu-wide defaults
+
+- Set every option once on the Navigation block and all of its items follow, including submenu items and menus loaded from a saved Navigation menu
+- Items can keep the defaults or use their own settings
+- Settings panels work like core's: common options are shown, the rest are added from the panel menu, and each can be reset on its own
+
+![Default Icon Settings on the Navigation block apply to every item in the menu](~/assets/screenshots/screenshot-6.png)
+
+## Requirements
+
+- WordPress 6.9 or later
+- PHP 7.4 or later
+- A theme that uses the Navigation block, which includes every block theme
+
+WordPress 7.1 adds the Icon API features. On 6.9 and 7.0 everything else works the same, with the icons the plugin ships with.
+
+## Supported blocks
+
+| Block | What it gets |
+|---|---|
+| `core/navigation` | Default icon settings for the whole menu |
+| `core/navigation-link` | Icons on menu links |
+| `core/navigation-submenu` | Icons on submenu items |
+| `ollie/mega-menu` | Icons on dropdown items from the Ollie Menu Designer plugin |
+
+## Where to next
 
 <CardGrid>
-	<LinkCard title="Install" description="Requirements, installing, and trying it in Playground." href="/enable-navigation-icons/docs/getting-started/installation/" />
-	<LinkCard title="Add your first icon" description="The Add icon button, the icon library, and where the settings are." href="/enable-navigation-icons/docs/getting-started/adding-icons/" />
+	<LinkCard title="Install" description="Install from WordPress.org, or try it first in Playground." href="/enable-navigation-icons/docs/getting-started/installation/" />
+	<LinkCard title="Add your first icon" description="The Add icon button, choosing an icon, and where the settings are." href="/enable-navigation-icons/docs/getting-started/adding-icons/" />
+	<LinkCard title="The icon library" description="Categories, search, preview size and Icon API collections." href="/enable-navigation-icons/docs/icons/icon-library/" />
 	<LinkCard title="Item settings" description="Size, spacing, position, icon-only labels, colours, rotation and more." href="/enable-navigation-icons/docs/settings/item-settings/" />
 	<LinkCard title="Menu defaults" description="Set everything once on the Navigation block." href="/enable-navigation-icons/docs/settings/menu-defaults/" />
-	<LinkCard title="WordPress Icon API" description="Core's icons in the library, and the plugin's icons for everyone else (7.1+)." href="/enable-navigation-icons/docs/icons/icon-api/" />
 	<LinkCard title="Developers" description="How icons are stored and rendered, CSS classes, and block attributes." href="/enable-navigation-icons/docs/developers/how-it-works/" />
 </CardGrid>
+
+## Support and contributing
+
+- **Questions and problems:** the [support forum on WordPress.org](https://wordpress.org/support/plugin/enable-navigation-icons/)
+- **Bugs and pull requests:** [GitHub](https://github.com/bmx269/enable-navigation-icons/issues)
+- **Contributing code, docs or translations:** see [Support and contributing](/enable-navigation-icons/docs/support/)
+- **Licence:** GPLv2 or later

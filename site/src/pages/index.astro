@@ -18,9 +18,11 @@ import defaults from '../assets/screenshots/screenshot-6.png';
 import colours from '../assets/screenshots/screenshot-7.png';
 import customSvg from '../assets/screenshots/screenshot-8.png';
 import { lucide, wp } from '../data/icons';
+import { siteNav } from '../data/nav';
+import affinityBridge from '../assets/affinity-bridge.svg?raw';
 
 const base = import.meta.env.BASE_URL;
-const docs = `${ base }docs/getting-started/installation/`;
+const docs = `${ base }docs/`;
 const demo =
 	'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bmx269/enable-navigation-icons/main/blueprint.json';
 const wporg = 'https://wordpress.org/plugins/enable-navigation-icons/';
@@ -98,11 +100,7 @@ const included = [
 					<span>Enable Navigation Icons</span>
 				</a>
 				<nav aria-label="Main">
-					<a href="#how-it-works">How it works</a>
-					<a href="#features">Features</a>
-					<a href={ docs }>Docs</a>
-					<a href={ wporg }>WordPress.org</a>
-					<a href={ github }>GitHub</a>
+					{ siteNav.map( ( { label, href } ) => <a href={ href }>{ label }</a> ) }
 				</nav>
 			</div>
 		</header>
@@ -354,6 +352,15 @@ const included = [
 				</div>
 			</section>
 
+			<section class="backer">
+				<div class="wrap backer__inner">
+					<p>Enable Navigation Icons is supported by</p>
+					<a class="backer__logo" href="https://affinitybridge.com/" aria-label="Affinity Bridge">
+						<Fragment set:html={ affinityBridge } />
+					</a>
+				</div>
+			</section>
+
 			<section class="cta">
 				<div class="wrap">
 					<h2>Add icons to your menu in a minute</h2>
@@ -372,8 +379,8 @@ const included = [
 				<nav aria-label="Footer">
 					<a href={ docs }>Docs</a>
 					<a href={ `${ wporg }#developers` }>Changelog</a>
-					<a href="https://wordpress.org/support/plugin/enable-navigation-icons/">Support</a>
-					<a href={ `${ github }/issues` }>Report an issue</a>
+					<a href={ `${ base }docs/support/` }>Support and contributing</a>
+					<a href={ `${ github }/issues/new` }>Report a bug</a>
 				</nav>
 			</div>
 		</footer>

@@ -47,6 +47,10 @@ Icons stop being shown and the menu items show just their labels. The icon setti
 
 Yes. Its mega menu dropdown items get the same icon options as standard menu items, and follow the Navigation block's defaults.
 
+## Can I use it in my language?
+
+Yes. All of the plugin's text can be translated, and translations are managed on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/enable-navigation-icons/). WordPress downloads them automatically once a language is translated there.
+
 ## Where do I get help?
 
 Ask in the [support forum on WordPress.org](https://wordpress.org/support/plugin/enable-navigation-icons/). Bug reports and pull requests are welcome on [GitHub](https://github.com/bmx269/enable-navigation-icons/issues).

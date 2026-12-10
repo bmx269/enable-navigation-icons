@@ -17,6 +17,10 @@ export default defineConfig( {
 				'Add icons to the items in the WordPress Navigation block, from 297 built-in icons, the WordPress Icon API or your own SVG.',
 			logo: { src: './src/assets/icon.png' },
 			favicon: '/favicon.png',
+			components: {
+				// Same navy bar and links as the landing page.
+				Header: './src/components/DocsHeader.astro',
+			},
 			social: [
 				{
 					icon: 'github',
@@ -38,11 +42,13 @@ export default defineConfig( {
 				'./src/styles/docs.css',
 			],
 			sidebar: [
+				{ label: 'Overview', link: '/docs/' },
 				{ label: 'Getting started', items: [ { autogenerate: { directory: 'docs/getting-started' } } ] },
 				{ label: 'Settings', items: [ { autogenerate: { directory: 'docs/settings' } } ] },
 				{ label: 'Icons', items: [ { autogenerate: { directory: 'docs/icons' } } ] },
 				{ label: 'Developers', collapsed: true, items: [ { autogenerate: { directory: 'docs/developers' } } ] },
 				{ label: 'FAQ', link: '/docs/faq/' },
+				{ label: 'Support and contributing', link: '/docs/support/' },
 			],
 		} ),
 	],
