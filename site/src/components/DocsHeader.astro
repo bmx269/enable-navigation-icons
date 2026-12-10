@@ -21,8 +21,9 @@ const current = Astro.url.pathname.includes( '/docs/support/' ) ? 'Support' : 'D
 	<div class="eni-search print:hidden"><Search /></div>
 	<div class="eni-right print:hidden">
 		<nav aria-label="Main">
-			{ siteNav.map( ( { label, href } ) => (
+			{ siteNav.map( ( { label, href, icon } ) => (
 				<a href={ href } aria-current={ label === current ? 'page' : undefined }>
+					<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={ icon } />
 					{ label }
 				</a>
 			) ) }
@@ -67,6 +68,9 @@ const current = Astro.url.pathname.includes( '/docs/support/' ) ? 'Support' : 'D
 		gap: 1.25rem;
 	}
 	.eni-right nav a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
 		color: #f3f5f8;
 		text-decoration: none;
 		font-weight: 600;
@@ -84,7 +88,18 @@ const current = Astro.url.pathname.includes( '/docs/support/' ) ? 'Support' : 'D
 			display: flex;
 		}
 	}
-	@media (min-width: 72rem) {
+	.nav-icon {
+		flex: none;
+		width: 1.25em;
+		height: 1.25em;
+		fill: #9ccbf5;
+		transition: fill 0.15s;
+	}
+	.eni-right nav a:hover .nav-icon,
+	.eni-right nav a[aria-current='page'] .nav-icon {
+		fill: #fff;
+	}
+	@media (min-width: 80rem) {
 		.eni-right nav {
 			display: flex;
 		}

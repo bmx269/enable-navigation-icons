@@ -151,6 +151,9 @@ p {
 	flex-wrap: wrap;
 }
 .bar nav a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
 	color: var(--hero-ink);
 	text-decoration: none;
 	font-weight: 600;
@@ -158,6 +161,17 @@ p {
 }
 .bar nav a:hover {
 	text-decoration: underline;
+}
+/* Each link shows its icon from the plugin's set, sky like the banner menu. */
+.nav-icon {
+	flex: none;
+	width: 1.25em;
+	height: 1.25em;
+	fill: #9ccbf5;
+	transition: fill 0.15s;
+}
+.bar nav a:hover .nav-icon {
+	fill: #fff;
 }
 
 /* Hero: the WordPress.org banner, a blue menu on navy */
