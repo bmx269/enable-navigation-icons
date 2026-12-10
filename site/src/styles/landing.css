@@ -726,3 +726,34 @@ p {
 	flex-wrap: wrap;
 	gap: 0.5rem 1.5rem;
 }
+
+/* Supported by */
+.backer {
+	padding-block: 3rem;
+	border-top: 1px solid var(--line);
+}
+.backer__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem 2rem;
+}
+.backer p {
+	margin: 0;
+	color: var(--muted);
+	font-weight: 600;
+}
+.backer__logo {
+	display: block;
+	width: 14rem;
+	color: #1b1b2d;
+}
+:root[data-theme='dark'] .backer__logo {
+	color: #eef3f9;
+}
+.backer__logo svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}

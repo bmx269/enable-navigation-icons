@@ -53,3 +53,45 @@ h1#_top,
 	border-radius: 0.5rem;
 	border: 1px solid var(--sl-color-gray-5);
 }
+
+/*
+ * The header matches the landing page's navy bar in both themes, so moving
+ * between the two never changes the nav or its colours.
+ */
+:root,
+:root[data-theme='light'] {
+	--sl-color-bg-nav: #071b3a;
+}
+:root[data-theme='dark'] {
+	--sl-color-bg-nav: #050f21;
+}
+header.header {
+	border-bottom-color: transparent;
+}
+.header button[data-open-modal] {
+	background: rgb(255 255 255 / 0.08);
+	border-color: rgb(255 255 255 / 0.25);
+	color: #dfe8f2;
+}
+.header button[data-open-modal]:hover {
+	border-color: rgb(255 255 255 / 0.5);
+	color: #fff;
+}
+.header button[data-open-modal] kbd {
+	background: rgb(255 255 255 / 0.12);
+	color: #dfe8f2;
+}
+.header starlight-theme-select {
+	--sl-color-gray-1: #f3f5f8;
+	--sl-color-gray-2: #dfe8f2;
+	color: #f3f5f8;
+}
+.header starlight-theme-select select {
+	color: #f3f5f8;
+}
+.header starlight-theme-select option {
+	color: initial;
+}
+starlight-menu-button button {
+	color: #fff;
+}
