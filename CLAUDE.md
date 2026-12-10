@@ -58,7 +58,7 @@ WordPress plugin that adds icon support to Navigation Block items (navigation-li
 ├── .wordpress-org-src/                # HTML sources + render.mjs for drawn WP.org images (screenshot 1),
 │                                      #   capture.cjs for the captured ones (2–8)
 ├── site/                              # Astro + Starlight marketing/docs site → GitHub Pages (site.yml).
-│                                      #   Screenshots/banner/mark copied from .wordpress-org* at build; not in the zip
+│                                      #   Screenshots, banner and icon copied from .wordpress-org/ at build; not in the zip
 ├── scratch/                           # Gitignored working dir: previews, renders, notes. Use instead of /tmp
 ├── .github/workflows/
 │   ├── build.yml                      # CI: runs npm install + lint + build on push/PR to main
