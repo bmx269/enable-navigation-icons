@@ -19,13 +19,15 @@ sidebar:
 
 ![The Add icon button in the block toolbar, with its menu open](~/assets/screenshots/screenshot-3.png)
 
-Once an item has an icon, the button reads **Replace icon**, and its menu has a **Reset** option that removes the icon.
+If the site allows neither custom icons nor SVG uploads, there is no menu: **Add icon** opens the [icon library](/enable-navigation-icons/docs/icons/icon-library/) directly.
 
-## The icon library
+## Change or remove an icon
 
-The library groups the 297 built-in icons by category, and you can search them by name. On WordPress 7.1 and later, each collection registered with the Icon API is listed in the library's sidebar alongside it.
+Once an item has an icon, the toolbar button reads **Replace icon**. Its menu has the same options as before, plus **Reset**, which removes the icon. If the item has a custom SVG, **Add custom icon** becomes **Add/edit custom icon** and opens with the current code, so you can change it.
 
-![The Icon Library with icons grouped by category](~/assets/screenshots/screenshot-4.png)
+## In content-only patterns
+
+When a menu sits in a pattern or template that only allows content edits, the icon button moves into the item's inline toolbar, so editors can still add and change icons without unlocking the block.
 
 ## Where the settings are
 

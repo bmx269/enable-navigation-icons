@@ -38,6 +38,7 @@ export default defineConfig( {
 				'./src/styles/docs.css',
 			],
 			sidebar: [
+				{ label: 'Overview', link: '/docs/' },
 				{ label: 'Getting started', items: [ { autogenerate: { directory: 'docs/getting-started' } } ] },
 				{ label: 'Settings', items: [ { autogenerate: { directory: 'docs/settings' } } ] },
 				{ label: 'Icons', items: [ { autogenerate: { directory: 'docs/icons' } } ] },

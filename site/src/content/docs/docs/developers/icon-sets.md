@@ -51,6 +51,8 @@ wp.hooks.addFilter( 'iconBlock.icons', 'my-plugin/icons', ( types ) => [
 | `isDefault` | Open this set first when the library opens |
 | `categories` | Categories within the set, for the sidebar |
 | `icons[].name` | Unique icon name. It becomes the `has-icon__<name>` class. |
+| `icons[].title` | The name shown in the library, and what search matches |
+| `icons[].keywords` | Optional extra search terms, in lower case |
 | `icons[].icon` | An SVG string or a React element |
 | `icons[].hasNoIconFill` | Turn on stroke-only rendering when this icon is picked |
 

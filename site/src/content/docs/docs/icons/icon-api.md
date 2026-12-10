@@ -2,7 +2,7 @@
 title: WordPress Icon API
 description: How the plugin uses and publishes icons through the SVG Icon API added in WordPress 7.1.
 sidebar:
-  order: 1
+  order: 2
 ---
 
 WordPress 7.1 added an SVG Icon API: a registry where core, themes and plugins register icons by name for any block or plugin to use. Enable Navigation Icons works with it in both directions. On WordPress 6.9 and 7.0 none of this applies, and the plugin uses the icons it ships with.

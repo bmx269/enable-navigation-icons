@@ -2,14 +2,16 @@
 title: Custom SVG
 description: Paste your own SVG code, pick an SVG from the Media Library, or add icon sets from the Icon Block plugin.
 sidebar:
-  order: 2
+  order: 3
 ---
 
 ## Paste SVG code
 
 1. Select a menu item and click **Add icon → Add custom icon**.
 2. Paste the SVG code. The preview shows how it will look.
-3. Click **Insert custom icon**.
+3. Click **Insert custom icon**. **Clear** empties the field so you can start again.
+
+To edit the code later, choose **Add/edit custom icon** from the item's toolbar.
 
 ![The custom icon dialog with pasted SVG code beside a preview](~/assets/screenshots/screenshot-8.png)
 
