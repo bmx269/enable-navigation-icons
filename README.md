@@ -6,6 +6,7 @@ Add icons to the items in the core Navigation block. Pick from 297 built-in icon
 
 **[Try it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bmx269/enable-navigation-icons/main/blueprint.json)** to test the plugin in your browser, with nothing to install.
 
+- **Website and docs:** [bmx269.github.io/enable-navigation-icons](https://bmx269.github.io/enable-navigation-icons/)
 - **WordPress.org:** [wordpress.org/plugins/enable-navigation-icons](https://wordpress.org/plugins/enable-navigation-icons/)
 - **Requires:** WordPress 6.9+, PHP 7.4+ (WordPress 7.1+ for the Icon API features)
 - **License:** GPLv2 or later
@@ -59,6 +60,8 @@ npm run lint:js
 npm run lint:css
 npm run playground   # WordPress Playground with the plugin mounted
 ```
+
+The website and docs live in [`site/`](site/) (Astro and Starlight). `cd site && npm install && npm run dev` runs it locally; [`site.yml`](.github/workflows/site.yml) publishes it to GitHub Pages when `site/` or `.wordpress-org/` changes on `main`. It copies its screenshots from `.wordpress-org/`, so there is one copy of each.
 
 The WordPress.org screenshots are made from [`.wordpress-org-src/`](.wordpress-org-src/): screenshot 1 is drawn, and 2–8 are captured from a Playground site with `capture.cjs`.
 

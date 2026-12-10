@@ -1,0 +1,420 @@
+---
+/**
+ * The landing page. Everything it claims is stated in the plugin's README and
+ * readme.txt; keep them in step. The live demo uses the plugin's own class
+ * names (see CLAUDE.md, "CSS Class Conventions").
+ */
+import { Image } from 'astro:assets';
+import '@fontsource-variable/open-sans';
+import '@fontsource-variable/raleway';
+import '../styles/landing.css';
+import mark from '../assets/mark.svg';
+import howItWorks from '../assets/screenshots/screenshot-1.png';
+import frontEnd from '../assets/screenshots/screenshot-2.png';
+import toolbar from '../assets/screenshots/screenshot-3.png';
+import library from '../assets/screenshots/screenshot-4.png';
+import itemSettings from '../assets/screenshots/screenshot-5.png';
+import defaults from '../assets/screenshots/screenshot-6.png';
+import colours from '../assets/screenshots/screenshot-7.png';
+import customSvg from '../assets/screenshots/screenshot-8.png';
+import { demoIcons } from '../data/demo-icons';
+
+const base = import.meta.env.BASE_URL;
+const docs = `${ base }docs/getting-started/installation/`;
+const demo =
+	'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bmx269/enable-navigation-icons/main/blueprint.json';
+const wporg = 'https://wordpress.org/plugins/enable-navigation-icons/';
+const github = 'https://github.com/bmx269/enable-navigation-icons';
+const title = 'Enable Navigation Icons: icons for the WordPress Navigation block';
+const description =
+	'Add icons to the links and submenus in the core Navigation block. Pick from 297 built-in icons, the WordPress Icon API or your own SVG, then style them per item or once for the whole menu.';
+const social = new URL( `${ base }social.png`, Astro.site ).href;
+
+const menu = [
+	{ label: 'Home', icon: 'home', name: 'wordpress-home' },
+	{ label: 'Events', icon: 'calendar', name: 'wordpress-calendar' },
+	{ label: 'Visit us', icon: 'map-marker', name: 'wordpress-map-marker' },
+	{ label: 'About', icon: 'people', name: 'wordpress-people' },
+	{ label: 'Instagram', icon: 'instagram', name: 'wordpress-instagram', social: true },
+	{ label: 'GitHub', icon: 'github', name: 'wordpress-github', social: true },
+];
+
+const included = [
+	[ '297 built-in icons', "WordPress's own icon set plus social and brand logos, searchable by name and category." ],
+	[ 'WordPress Icon API', "On 7.1 and later, core's icons and any collection a theme or plugin registers." ],
+	[ 'Your own SVG', 'Paste SVG code with a live preview, or pick an SVG from the Media Library.' ],
+	[ 'Before or after the label', 'Put the icon on either side, or push it to the far edge with space-between.' ],
+	[ 'Icon-only items', 'Hide the label visually. Screen readers still announce the link by name.' ],
+	[ 'Size and gap', 'In px, em or rem, so icons can scale with your type.' ],
+	[ 'Colour and hover colour', 'Theme palette or any colour, plus a separate colour on hover and keyboard focus.' ],
+	[ 'Alignment and offset', 'Top, center or bottom for labels that wrap, and a fine vertical nudge.' ],
+	[ 'Rotate and flip', 'Rotation in 15 degree steps, and horizontal or vertical flipping.' ],
+	[ 'Stroke icon sets', '"No icon fill" for outline sets such as Lucide.' ],
+	[ 'Saved menus', 'Works on items in a saved Navigation menu as well as items added to the block directly.' ],
+	[ 'Ollie Menu Designer', 'Mega menu dropdown items get the same options and follow the menu defaults.' ],
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{ title }</title>
+		<meta name="description" content={ description } />
+		<link rel="icon" href={ `${ base }favicon.svg` } type="image/svg+xml" />
+		<link rel="canonical" href={ new URL( base, Astro.site ).href } />
+		<meta property="og:title" content={ title } />
+		<meta property="og:description" content={ description } />
+		<meta property="og:image" content={ social } />
+		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script is:inline>
+			// Same key and values as Starlight's theme picker, so the docs and this page agree.
+			( () => {
+				let stored = '';
+				try {
+					stored = localStorage.getItem( 'starlight-theme' ) || '';
+				} catch {}
+				const dark = matchMedia( '(prefers-color-scheme: dark)' ).matches;
+				document.documentElement.dataset.theme =
+					stored === 'light' || stored === 'dark' ? stored : dark ? 'dark' : 'light';
+			} )();
+		</script>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="bar">
+			<div class="wrap bar__inner">
+				<a class="brand" href={ base }>
+					<Image src={ mark } alt="" width={ 32 } height={ 32 } />
+					<span>Enable Navigation Icons</span>
+				</a>
+				<nav aria-label="Main">
+					<a href="#features">Features</a>
+					<a href={ docs }>Docs</a>
+					<a href={ wporg }>WordPress.org</a>
+					<a href={ github }>GitHub</a>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main">
+			<section class="hero">
+				<div class="wrap hero__inner">
+					<div class="hero__copy">
+						<p class="kicker">Free WordPress plugin <span>·</span> Navigation block</p>
+						<h1>Icons for your menus, without leaving the editor.</h1>
+						<p class="lede">
+							Select a link in the Navigation block, click <strong>Add icon</strong>, and pick one.
+							Style it on that item, or once on the Navigation block for the whole menu.
+						</p>
+						<div class="actions">
+							<a class="button button--light" href={ demo }>Try it in Playground</a>
+							<a class="button button--ghost" href={ wporg }>Get it on WordPress.org</a>
+						</div>
+						<p class="fine">
+							Playground runs WordPress in your browser with the plugin installed. Nothing to set up.
+						</p>
+					</div>
+
+					<figure class="demo" aria-labelledby="demo-caption">
+						<figcaption id="demo-caption" class="demo__head">
+							<span>Live preview</span>
+							<span class="demo__hint">Same classes the plugin adds</span>
+						</figcaption>
+						<div class="demo__stage">
+							<ul class="demo__menu has-icon-position__left" data-demo-menu>
+								{ menu.map( ( item ) => (
+									<li
+										class:list={ [ 'demo__item', `has-icon__${ item.name }`, { 'is-social': item.social } ] }
+									>
+										<a href="#demo-caption" class="demo__content" tabindex="-1">
+											<span class="demo__icon" aria-hidden="true">
+												<svg viewBox="0 0 24 24" focusable="false">
+													<path
+														d={ demoIcons[ item.icon ].d }
+														fill-rule={ demoIcons[ item.icon ].evenodd ? 'evenodd' : undefined }
+													/>
+												</svg>
+											</span>
+											<span class="demo__label">{ item.label }</span>
+										</a>
+									</li>
+								) ) }
+							</ul>
+						</div>
+						<div class="demo__controls" role="group" aria-label="Icon settings">
+							<fieldset>
+								<legend>Position</legend>
+								<label><input type="radio" name="position" value="left" checked /> Left</label>
+								<label><input type="radio" name="position" value="right" /> Right</label>
+							</fieldset>
+							<fieldset>
+								<legend>Size</legend>
+								<label><input type="radio" name="size" value="1em" /> 1em</label>
+								<label><input type="radio" name="size" value="1.25em" checked /> 1.25em</label>
+								<label><input type="radio" name="size" value="1.6em" /> 1.6em</label>
+							</fieldset>
+							<fieldset>
+								<legend>Hover colour</legend>
+								<label><input type="radio" name="hover" value="" checked /> None</label>
+								<label><input type="radio" name="hover" value="#9ccbf5" /> <i class="swatch" style="background:#9ccbf5"></i> Sky</label>
+								<label><input type="radio" name="hover" value="#f5c84c" /> <i class="swatch" style="background:#f5c84c"></i> Gold</label>
+							</fieldset>
+							<fieldset>
+								<legend>Labels</legend>
+								<label><input type="checkbox" name="social-only" checked /> Icon only on social links</label>
+								<label><input type="checkbox" name="all-only" /> Icon only on every link</label>
+							</fieldset>
+						</div>
+						<pre class="demo__code" aria-live="polite"><code data-demo-code></code></pre>
+					</figure>
+				</div>
+			</section>
+
+			<section class="facts" aria-label="At a glance">
+				<div class="wrap facts__grid">
+					<p><strong>297</strong> built-in icons, plus any from the WordPress Icon API on 7.1+</p>
+					<p><strong>0</strong> lines of SVG saved into your content when you pick from a library</p>
+					<p><strong>13</strong> settings per item, or once for the whole menu</p>
+					<p><strong>GPL</strong> licensed and free, with no paid version</p>
+				</div>
+			</section>
+
+			<section class="overview">
+				<div class="wrap">
+					<Image
+						class="shot"
+						src={ howItWorks }
+						alt="How it works: add an icon from the block toolbar, pick one from the library, the Media Library or your own SVG, then style it per item or for the whole menu from the Navigation block."
+						widths={ [ 800, 1280, 1920 ] }
+						sizes="(min-width: 72rem) 70rem, 100vw"
+					/>
+				</div>
+			</section>
+
+			<section id="features" class="feature feature--flip">
+				<div class="wrap feature__inner">
+					<div class="feature__copy">
+						<h2>One button in the toolbar</h2>
+						<p>
+							Select a link or submenu inside a Navigation block, in the Site Editor or the block
+							editor, and click <strong>Add icon</strong>. Browse the library by category or search
+							it by name.
+						</p>
+						<p>
+							On WordPress 7.1 and later the library also lists icons registered with the WordPress
+							Icon API: core's own set, and any collection your theme or another plugin adds.
+						</p>
+						<a class="more" href={ `${ base }docs/getting-started/adding-icons/` }>Adding icons</a>
+					</div>
+					<div class="pair">
+						<Image class="shot" src={ library } alt="The Icon Library modal with icons grouped by category and a search field." widths={ [ 640, 960, 1280 ] } sizes="(min-width: 960px) 560px, 100vw" />
+						<Image class="shot shot--small" src={ toolbar } alt="The Add icon button in the block toolbar of a navigation link, with its menu open." widths={ [ 480, 720 ] } sizes="(min-width: 960px) 300px, 60vw" />
+					</div>
+				</div>
+			</section>
+
+			<section class="feature">
+				<div class="wrap feature__inner">
+					<div class="feature__copy">
+						<h2>Style the whole menu at once</h2>
+						<p>
+							Select the Navigation block and set <strong>Default Icon Settings</strong>: size,
+							spacing, position, label visibility and more. Every item follows them, including
+							submenu items and items in a saved Navigation menu.
+						</p>
+						<p>
+							Need one item to be different? Turn off <strong>Use default icon settings</strong> on
+							that item and give it its own. The panels work like core's: common options are shown,
+							the rest are in the panel menu, and each one resets on its own.
+						</p>
+						<a class="more" href={ `${ base }docs/settings/menu-defaults/` }>Menu defaults</a>
+					</div>
+					<div class="pair">
+						<Image class="shot" src={ defaults } alt="Default Icon Settings on the Navigation block: icon size, spacing, position and hide label." widths={ [ 640, 960, 1280 ] } sizes="(min-width: 960px) 560px, 100vw" />
+						<Image class="shot shot--small" src={ colours } alt="Default icon and hover colour controls in the Navigation block's Styles tab." widths={ [ 480, 720 ] } sizes="(min-width: 960px) 300px, 60vw" />
+					</div>
+				</div>
+			</section>
+
+			<section class="feature feature--flip">
+				<div class="wrap feature__inner">
+					<div class="feature__copy">
+						<h2>Icon-only links that keep their name</h2>
+						<p>
+							<strong>Hide label (icon only)</strong> hides the text visually but leaves it in the
+							page, so a row of social icons is still announced as "Instagram" and "GitHub" by screen
+							readers. In the editor the label shows faded while the item is selected, so you can
+							still edit it.
+						</p>
+						<p>
+							Give icons a different colour on hover. It applies on keyboard focus too.
+						</p>
+						<a class="more" href={ `${ base }docs/settings/item-settings/` }>Item settings</a>
+					</div>
+					<div class="pair">
+						<Image class="shot" src={ itemSettings } alt="Icon settings for an Instagram link with Hide label switched on." widths={ [ 640, 960, 1280 ] } sizes="(min-width: 960px) 560px, 100vw" />
+						<Image class="shot shot--small" src={ frontEnd } alt="A site header menu with icons before each label and icon-only social links." widths={ [ 480, 720 ] } sizes="(min-width: 960px) 300px, 60vw" />
+					</div>
+				</div>
+			</section>
+
+			<section class="feature">
+				<div class="wrap feature__inner">
+					<div class="feature__copy">
+						<h2>Bring your own icons</h2>
+						<p>
+							Paste SVG code, such as an icon from Lucide, and check it in the preview before you
+							insert it. Stroke-based sets look right with <strong>No icon fill</strong> switched on.
+						</p>
+						<p>
+							On sites that allow SVG uploads you can pick one from the Media Library, and icon sets
+							added for the Icon Block plugin show up in the library too.
+						</p>
+						<a class="more" href={ `${ base }docs/icons/custom-svg/` }>Custom SVG</a>
+					</div>
+					<Image class="shot" src={ customSvg } alt="The custom icon dialog with pasted SVG code beside a live preview." widths={ [ 640, 960, 1280 ] } sizes="(min-width: 960px) 560px, 100vw" />
+				</div>
+			</section>
+
+			<section class="included">
+				<div class="wrap">
+					<h2>Everything in the box</h2>
+					<p class="lede">
+						Every option works the same whether the icon came from the built-in set, the Icon API or
+						your own SVG, because size, colour and position are applied around the icon, never inside it.
+					</p>
+					<ul class="grid">
+						{ included.map( ( [ name, text ] ) => (
+							<li>
+								<h3>{ name }</h3>
+								<p>{ text }</p>
+							</li>
+						) ) }
+					</ul>
+				</div>
+			</section>
+
+			<section class="devs">
+				<div class="wrap devs__inner">
+					<div>
+						<h2>Clean content, predictable markup</h2>
+						<p>
+							Icons are added when the page is rendered, not saved into your posts and templates.
+							A library pick is stored by name and turned into SVG on the server. Deactivate the
+							plugin and your menus go back to plain text links.
+						</p>
+						<p>
+							Each setting becomes a class on the menu item, so themes can target it. On WordPress
+							7.1 and later the built-in set is also published to the Icon API as the
+							<code>enable-navigation-icons</code> collection, for the core Icon block and other
+							plugins to use.
+						</p>
+						<a class="more" href={ `${ base }docs/developers/how-it-works/` }>How it works</a>
+					</div>
+					<pre><code>{ `<li class="wp-block-navigation-item
+           has-icon__wordpress-github
+           has-icon-position__left
+           has-hidden-label">
+  <a class="wp-block-navigation-item__content"
+     href="https://github.com/…">
+    <span class="wp-block-navigation-item__icon"
+          aria-hidden="true"><svg>…</svg></span>
+    <span class="wp-block-navigation-item__label">GitHub</span>
+  </a>
+</li>` }</code></pre>
+				</div>
+			</section>
+
+			<section class="cta">
+				<div class="wrap">
+					<h2>Add icons to your menu in a minute</h2>
+					<p>Requires WordPress 6.9 or later and PHP 7.4 or later. WordPress 7.1 adds the Icon API features.</p>
+					<div class="actions">
+						<a class="button button--light" href={ wporg }>Get it on WordPress.org</a>
+						<a class="button button--ghost" href={ demo }>Try it in Playground</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<div class="wrap foot__inner">
+				<p>
+					Enable Navigation Icons is free software, licensed GPLv2 or later. Built on ideas from
+					<a href="https://github.com/ndiego/enable-button-icons">Enable Button Icons</a> by Nick Diego.
+				</p>
+				<nav aria-label="Footer">
+					<a href={ docs }>Docs</a>
+					<a href={ `${ wporg }#developers` }>Changelog</a>
+					<a href="https://wordpress.org/support/plugin/enable-navigation-icons/">Support</a>
+					<a href={ `${ github }/issues` }>Report an issue</a>
+				</nav>
+			</div>
+		</footer>
+
+		<script>
+			// The live preview: toggles the same classes and custom properties the
+			// plugin's renderer sets, and prints the first item's resulting markup.
+			const menu = document.querySelector< HTMLElement >( '[data-demo-menu]' );
+			const code = document.querySelector< HTMLElement >( '[data-demo-code]' );
+			const form = document.querySelector< HTMLElement >( '.demo__controls' );
+
+			const value = ( name: string ) =>
+				form?.querySelector< HTMLInputElement >( `input[name="${ name }"]:checked` )?.value ?? '';
+			const checked = ( name: string ) =>
+				!! form?.querySelector< HTMLInputElement >( `input[name="${ name }"]` )?.checked;
+
+			const update = () => {
+				if ( ! menu || ! code ) {
+					return;
+				}
+				const left = value( 'position' ) === 'left';
+				const size = value( 'size' );
+				const hover = value( 'hover' );
+				const socialOnly = checked( 'social-only' );
+				const allOnly = checked( 'all-only' );
+
+				menu.style.setProperty( '--icon-size', size );
+				for ( const item of menu.querySelectorAll< HTMLElement >( 'li' ) ) {
+					const hidden = allOnly || ( socialOnly && item.classList.contains( 'is-social' ) );
+					item.classList.toggle( 'has-icon-position__left', left );
+					item.classList.toggle( 'has-hidden-label', hidden );
+					item.classList.toggle( 'has-icon-hover-color', !! hover );
+					const link = item.querySelector< HTMLElement >( 'a' );
+					link?.style.setProperty( '--icon-hover-color', hover || null );
+				}
+
+				// Show the GitHub item: it is the one that changes most.
+				const sample = menu.querySelector< HTMLElement >( '.has-icon__wordpress-github' );
+				if ( ! sample ) {
+					return;
+				}
+				const classes = [ 'wp-block-navigation-item', ...sample.classList ].filter(
+					( name ) => ! name.startsWith( 'demo__' ) && name !== 'is-social'
+				);
+				const styles = [ `--icon-size:${ size }`, hover && `--icon-hover-color:${ hover }` ]
+					.filter( Boolean )
+					.join( ';' );
+				const icon = '<span class="wp-block-navigation-item__icon" aria-hidden="true">…</span>';
+				code.textContent = [
+					`<li class="${ classes.join( '\n           ' ) }">`,
+					`  <a class="wp-block-navigation-item__content" style="${ styles }">`,
+					left ? `    ${ icon }` : null,
+					'    <span class="wp-block-navigation-item__label">GitHub</span>',
+					left ? null : `    ${ icon }`,
+					'  </a>',
+					'</li>',
+				]
+					.filter( ( line ) => line !== null )
+					.join( '\n' );
+			};
+
+			form?.addEventListener( 'change', update );
+			menu?.addEventListener( 'click', ( event ) => event.preventDefault() );
+			update();
+		</script>
+	</body>
+</html>

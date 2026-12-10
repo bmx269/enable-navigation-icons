@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+# Copied from the plugin repo by scripts/copy-assets.mjs.
+src/assets/screenshots/
+src/assets/mark.svg
+public/favicon.svg
+public/social.png
