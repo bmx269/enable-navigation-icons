@@ -1,0 +1,19 @@
+{
+	"name": "enable-navigation-icons-site",
+	"private": true,
+	"type": "module",
+	"description": "Enable Navigation Icons' marketing and documentation site, published to GitHub Pages.",
+	"scripts": {
+		"assets": "node scripts/copy-assets.mjs",
+		"dev": "npm run assets && astro dev",
+		"build": "npm run assets && astro build",
+		"preview": "astro preview"
+	},
+	"dependencies": {
+		"@astrojs/starlight": "^0.43.2",
+		"@fontsource-variable/open-sans": "^5.2.0",
+		"@fontsource-variable/raleway": "^5.2.0",
+		"astro": "^7.4.13",
+		"sharp": "^0.35.6"
+	}
+}

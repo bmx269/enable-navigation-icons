@@ -1,0 +1,55 @@
+/*
+ * Starlight in the plugin's colours: navy, mid blue, sky. Starlight always
+ * sets data-theme on <html>, so the landing page uses the same attribute and
+ * the reader's choice carries between the two.
+ */
+:root {
+	--sl-font: 'Open Sans Variable', 'Open Sans', system-ui, sans-serif;
+	--eni-display: 'Raleway Variable', Raleway, system-ui, sans-serif;
+
+	/* Dark (Starlight's default palette is dark-first). */
+	--sl-color-accent-low: #0d2245;
+	--sl-color-accent: #5b9bd8;
+	--sl-color-accent-high: #c7e1fa;
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #e6edf5;
+	--sl-color-gray-2: #c3cfdd;
+	--sl-color-gray-3: #8d9db2;
+	--sl-color-gray-4: #5b6b81;
+	--sl-color-gray-5: #34445b;
+	--sl-color-gray-6: #18273f;
+	--sl-color-black: #0b1424;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #e3edf7;
+	--sl-color-accent: #2b6399;
+	--sl-color-accent-high: #071b3a;
+	--sl-color-white: #071b3a;
+	--sl-color-gray-1: #18273f;
+	--sl-color-gray-2: #2e3c52;
+	--sl-color-gray-3: #4a5567;
+	--sl-color-gray-4: #7c8799;
+	--sl-color-gray-5: #c3cdd9;
+	--sl-color-gray-6: #e3eaf2;
+	--sl-color-gray-7: #f3f5f8;
+	--sl-color-black: #ffffff;
+}
+
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+h1#_top,
+.site-title {
+	font-family: var(--eni-display);
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+
+.site-title {
+	font-size: 1.15rem;
+}
+
+.sl-markdown-content img {
+	border-radius: 0.5rem;
+	border: 1px solid var(--sl-color-gray-5);
+}

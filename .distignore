@@ -10,6 +10,7 @@
 /scratch
 /node_modules
 /scripts
+/site
 /src
 /vendor
 .build-tmp
