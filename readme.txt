@@ -18,6 +18,8 @@ Icons are added when the page is rendered, not saved into your content, so your 
 
 **[Try it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/bmx269/enable-navigation-icons/main/blueprint.json)** to test the plugin in your browser, with nothing to install.
 
+The [plugin website](https://bmx269.github.io/enable-navigation-icons/) has a full guide to every setting, the icon sources and the developer hooks.
+
 = Getting started =
 
 1. **Select a menu item.** In the Site Editor or the block editor, select a link or submenu inside a Navigation block.
@@ -80,6 +82,7 @@ Settings become CSS classes on the menu item, such as `has-icon__wordpress-githu
 
 = Support & Contribute =
 
+* **Documentation:** guides to every feature are on the [plugin website](https://bmx269.github.io/enable-navigation-icons/docs/).
 * **Support:** ask questions and report problems in the [support forum](https://wordpress.org/support/plugin/enable-navigation-icons/).
 * **Contribute:** the code lives on [GitHub](https://github.com/bmx269/enable-navigation-icons). Bug reports and pull requests are welcome in the [issue tracker](https://github.com/bmx269/enable-navigation-icons/issues).
 
